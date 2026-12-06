@@ -1,5 +1,7 @@
 package com.example.farmaciasrx.network;
 
+import android.content.Context;
+
 import retrofit2.Retrofit;
 
 public class ApiClient {
@@ -10,6 +12,7 @@ public class ApiClient {
         // Evita crear instancias de esta clase.
     }
 
+    // Servicio público de autenticación.
     public static AuthApi getAuthApi() {
 
         if (authApi == null) {
@@ -18,5 +21,11 @@ public class ApiClient {
         }
 
         return authApi;
+    }
+
+    // Cliente para los servicios que requieren JWT.
+    public static Retrofit getAuthenticatedClient(Context context) {
+
+        return RetrofitClient.getAuthenticatedClient(context);
     }
 }
