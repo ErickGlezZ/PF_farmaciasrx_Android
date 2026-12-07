@@ -8,8 +8,8 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.farmaciasrx.data.SessionManager;
-import com.example.farmaciasrx.ui.auth.LoginActivity;
 import com.example.farmaciasrx.ui.medicos.MedicosActivity;
+import com.example.farmaciasrx.ui.pacientes.PacientesActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -28,7 +28,6 @@ public class MainActivity extends AppCompatActivity {
                 getApplicationContext()
         );
 
-        // Comprobar que exista una sesión activa.
         if (!sessionManager.isSessionActive()) {
             regresarLogin();
             return;
@@ -58,17 +57,16 @@ public class MainActivity extends AppCompatActivity {
             );
 
             startActivity(intent);
-
         });
 
         btnPacientes.setOnClickListener(v -> {
 
-            Toast.makeText(
-                    this,
-                    "Módulo de Pacientes próximamente.",
-                    Toast.LENGTH_SHORT
-            ).show();
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    PacientesActivity.class
+            );
 
+            startActivity(intent);
         });
 
         btnRecetas.setOnClickListener(v -> {
@@ -78,7 +76,6 @@ public class MainActivity extends AppCompatActivity {
                     "Módulo de Recetas próximamente.",
                     Toast.LENGTH_SHORT
             ).show();
-
         });
 
         btnCerrarSesion.setOnClickListener(v -> cerrarSesion());

@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F2F6F4"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Información del paciente"
+            android:textColor="#18364A"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="18dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SSN"
+            android:textColor="#243B49"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtSSN"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="14dp"
+            android:backgroundTint="#299B79"
+            android:hint="XXX-XXX-XXX"
+            android:inputType="text"
+            android:maxLength="11"
+            android:padding="10dp"
+            android:singleLine="true"
+            android:textColor="#243B49" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nombre"
+            android:textColor="#243B49"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtNombre"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="#299B79"
+            android:hint="Nombre"
+            android:inputType="textCapWords"
+            android:maxLength="50"
+            android:padding="10dp"
+            android:singleLine="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Primer apellido"
+            android:textColor="#243B49"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtPrimerApe"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="#299B79"
+            android:hint="Primer apellido"
+            android:inputType="textCapWords"
+            android:maxLength="50"
+            android:padding="10dp"
+            android:singleLine="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Segundo apellido"
+            android:textColor="#243B49"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtSegundoApe"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="#299B79"
+            android:hint="Segundo apellido"
+            android:inputType="textCapWords"
+            android:maxLength="50"
+            android:padding="10dp"
+            android:singleLine="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Edad"
+            android:textColor="#243B49"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtEdad"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="#299B79"
+            android:hint="Edad"
+            android:inputType="number"
+            android:maxLength="3"
+            android:padding="10dp"
+            android:singleLine="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Médico de cabecera (opcional)"
+            android:textColor="#243B49"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/spMedicoCabecera"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="14dp"
+            android:backgroundTint="#299B79" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calle"
+            android:textColor="#243B49"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtCalle"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="#299B79"
+            android:hint="Calle"
+            android:inputType="textCapWords"
+            android:maxLength="100"
+            android:padding="10dp"
+            android:singleLine="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Número"
+            android:textColor="#243B49"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtNumero"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="#299B79"
+            android:hint="Ej. 14-A o 205 Bis"
+            android:inputType="textCapWords"
+            android:maxLength="10"
+            android:padding="10dp"
+            android:singleLine="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Colonia"
+            android:textColor="#243B49"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtColonia"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="12dp"
+            android:backgroundTint="#299B79"
+            android:hint="Colonia"
+            android:inputType="textCapWords"
+            android:maxLength="50"
+            android:padding="10dp"
+            android:singleLine="true" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Código postal"
+            android:textColor="#243B49"
+            android:textStyle="bold" />
+
+        <EditText
+            android:id="@+id/txtCodigoPostal"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="5dp"
+            android:layout_marginBottom="22dp"
+            android:backgroundTint="#299B79"
+            android:hint="00000"
+            android:inputType="number"
+            android:maxLength="5"
+            android:padding="10dp"
+            android:singleLine="true" />
+
+        <Button
+            android:id="@+id/btnGuardarPaciente"
+            android:layout_width="match_parent"
+            android:layout_height="54dp"
+            android:backgroundTint="#299B79"
+            android:text="Guardar paciente"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnCancelarPaciente"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="20dp"
+            android:backgroundTint="#18364A"
+            android:text="Cancelar"
+            android:textColor="#FFFFFF" />
+
+    </LinearLayout>
+
+</ScrollView>

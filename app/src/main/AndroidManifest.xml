@@ -50,6 +50,22 @@
             android:name=".ui.medicos.VerMedicoActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.pacientes.PacientesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.pacientes.RegistrarPacienteActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.pacientes.EditarPacienteActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.pacientes.VerPacienteActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

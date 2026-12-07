@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F2F6F4"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Información del paciente"
+            android:textColor="#18364A"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ID del paciente"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtVerIdPaciente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#18364A"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="SSN"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtVerSSN"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:textSize="16sp"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nombre completo"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtVerNombre"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:textSize="16sp"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Edad"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtVerEdad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:textSize="16sp"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Médico de cabecera"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtVerMedico"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:textSize="16sp"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Calle"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtVerCalle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:textSize="16sp"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Número"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtVerNumero"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:textSize="16sp"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Colonia"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtVerColonia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:textSize="16sp"
+            android:layout_marginBottom="14dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Código postal"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtVerCodigoPostal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:textSize="16sp"
+            android:layout_marginBottom="20dp" />
+
+    </LinearLayout>
+
+</ScrollView>
