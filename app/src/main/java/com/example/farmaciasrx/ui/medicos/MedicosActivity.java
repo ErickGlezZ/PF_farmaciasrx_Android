@@ -78,11 +78,22 @@ public class MedicosActivity extends AppCompatActivity {
 
                     @Override
                     public void onEditar(Medico medico) {
-                        Toast.makeText(
+
+                        Intent intent = new Intent(
                                 MedicosActivity.this,
-                                "Editar médico: " + medico.getNombre(),
-                                Toast.LENGTH_SHORT
-                        ).show();
+                                EditarMedicoActivity.class
+                        );
+
+                        intent.putExtra("idMedico", medico.getIdMedico());
+                        intent.putExtra("ssn", medico.getSsn());
+                        intent.putExtra("nombre", medico.getNombre());
+                        intent.putExtra("primerAp", medico.getPrimerAp());
+                        intent.putExtra("segundoApe", medico.getSegundoApe());
+                        intent.putExtra("especialidad", medico.getEspecialidad());
+                        intent.putExtra("aniosExperiencia", medico.getAniosExperiencia());
+                        intent.putExtra("version", medico.getVersion());
+
+                        startActivity(intent);
                     }
 
                     @Override

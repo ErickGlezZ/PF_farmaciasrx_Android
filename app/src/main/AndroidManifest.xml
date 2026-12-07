@@ -42,6 +42,10 @@
             android:name=".ui.medicos.RegistrarMedicoActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.medicos.EditarMedicoActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>
