@@ -1,6 +1,11 @@
 package com.example.farmaciasrx.ui.medicos;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.Button;
+import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -16,6 +21,7 @@ import com.example.farmaciasrx.repository.MedicoRepository;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -25,9 +31,13 @@ public class MedicosActivity extends AppCompatActivity {
 
     private RecyclerView rvMedicos;
     private TextView txtTotalMedicos;
+    private EditText txtBuscarMedico;
+    private Button btnNuevoMedico;
 
     private MedicoAdapter medicoAdapter;
     private MedicoRepository medicoRepository;
+
+    private final List<Medico> listaCompleta = new ArrayList<>();
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -37,16 +47,19 @@ public class MedicosActivity extends AppCompatActivity {
         inicializarVistas();
         configurarRecyclerView();
         inicializarRepository();
-
-        cargarMedicos();
+        configurarBusqueda();
+        configurarEventos();
     }
 
     private void inicializarVistas() {
 
         rvMedicos = findViewById(R.id.rvMedicos);
 
-        txtTotalMedicos =
-                findViewById(R.id.txtTotalMedicos);
+        txtTotalMedicos = findViewById(R.id.txtTotalMedicos);
+
+        txtBuscarMedico = findViewById(R.id.txtBuscarMedico);
+
+        btnNuevoMedico = findViewById(R.id.btnNuevoMedico);
     }
 
     private void configurarRecyclerView() {
@@ -88,14 +101,103 @@ public class MedicosActivity extends AppCompatActivity {
         );
 
         rvMedicos.setAdapter(medicoAdapter);
-
         rvMedicos.setHasFixedSize(true);
     }
 
     private void inicializarRepository() {
 
-        medicoRepository =
-                new MedicoRepository(getApplicationContext());
+        medicoRepository = new MedicoRepository(
+                getApplicationContext()
+        );
+    }
+
+    private void configurarBusqueda() {
+
+        txtBuscarMedico.addTextChangedListener(
+                new TextWatcher() {
+
+                    @Override
+                    public void beforeTextChanged(
+                            CharSequence s,
+                            int start,
+                            int count,
+                            int after) {
+                    }
+
+                    @Override
+                    public void onTextChanged(
+                            CharSequence s,
+                            int start,
+                            int before,
+                            int count) {
+
+                        filtrarMedicos(s.toString());
+                    }
+
+                    @Override
+                    public void afterTextChanged(Editable s) {
+                    }
+                }
+        );
+    }
+
+    private void filtrarMedicos(String texto) {
+        List<Medico> resultados = new ArrayList<>();
+
+        String busqueda = texto == null
+                ? ""
+                : texto.trim().toLowerCase(Locale.ROOT);
+
+        for (Medico medico : listaCompleta) {
+
+            String id = String.valueOf(medico.getIdMedico());
+            String ssn = obtenerTexto(medico.getSsn());
+            String nombre = obtenerTexto(medico.getNombre());
+            String primerApellido = obtenerTexto(medico.getPrimerAp());
+            String segundoApellido = obtenerTexto(medico.getSegundoApe());
+            String especialidad = obtenerTexto(medico.getEspecialidad());
+            String experiencia = String.valueOf(medico.getAniosExperiencia());
+            String version = String.valueOf(medico.getVersion());
+
+            String camposMedico = (
+                    id + " " +
+                            ssn + " " +
+                            nombre + " " +
+                            primerApellido + " " +
+                            segundoApellido + " " +
+                            especialidad + " " +
+                            experiencia + " " +
+                            version
+            ).toLowerCase(Locale.ROOT);
+
+            if (camposMedico.contains(busqueda)) {
+                resultados.add(medico);
+            }
+        }
+
+        medicoAdapter.actualizarLista(resultados);
+
+        txtTotalMedicos.setText(
+                "Mostrando " + resultados.size() +
+                        " de " + listaCompleta.size() + " médicos"
+        );
+    }
+
+    private String obtenerTexto(String texto) {
+
+        return texto == null ? "" : texto;
+    }
+
+    private void configurarEventos() {
+
+        btnNuevoMedico.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MedicosActivity.this,
+                    RegistrarMedicoActivity.class
+            );
+
+            startActivity(intent);
+        });
     }
 
     private void cargarMedicos() {
@@ -115,18 +217,17 @@ public class MedicosActivity extends AppCompatActivity {
                             List<Medico> medicos =
                                     response.body().getMedicos();
 
-                            if (medicos == null) {
-                                medicos = new ArrayList<>();
+                            listaCompleta.clear();
+
+                            if (medicos != null) {
+                                listaCompleta.addAll(medicos);
                             }
 
-                            medicoAdapter.actualizarLista(medicos);
-
-                            txtTotalMedicos.setText(
-                                    "Total de médicos: "
-                                            + medicos.size()
+                            filtrarMedicos(
+                                    txtBuscarMedico.getText().toString()
                             );
 
-                            if (medicos.isEmpty()) {
+                            if (listaCompleta.isEmpty()) {
                                 Toast.makeText(
                                         MedicosActivity.this,
                                         "No hay médicos registrados.",

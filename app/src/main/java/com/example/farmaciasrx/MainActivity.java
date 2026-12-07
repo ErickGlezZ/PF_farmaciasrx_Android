@@ -9,6 +9,7 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.farmaciasrx.data.SessionManager;
 import com.example.farmaciasrx.ui.auth.LoginActivity;
+import com.example.farmaciasrx.ui.medicos.MedicosActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -51,11 +52,12 @@ public class MainActivity extends AppCompatActivity {
 
         btnMedicos.setOnClickListener(v -> {
 
-            Toast.makeText(
-                    this,
-                    "Módulo de Médicos próximamente.",
-                    Toast.LENGTH_SHORT
-            ).show();
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    MedicosActivity.class
+            );
+
+            startActivity(intent);
 
         });
 

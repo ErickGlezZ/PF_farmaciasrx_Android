@@ -23,6 +23,34 @@
         android:textColor="#72828B"
         android:textSize="14sp" />
 
+    <!-- BÚSQUEDA DINÁMICA -->
+    <EditText
+        android:id="@+id/txtBuscarMedico"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="16dp"
+        android:backgroundTint="#299B79"
+        android:hint="Buscar por nombre, SSN o especialidad..."
+        android:inputType="text"
+        android:padding="12dp"
+        android:singleLine="true"
+        android:textColor="#18364A"
+        android:textColorHint="#72828B" />
+
+    <!-- NUEVO MÉDICO -->
+    <Button
+        android:id="@+id/btnNuevoMedico"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginTop="10dp"
+        android:backgroundTint="#299B79"
+        android:text="+ Nuevo médico"
+        android:textAllCaps="false"
+        android:textColor="#FFFFFF"
+        android:textSize="15sp"
+        android:textStyle="bold" />
+
+    <!-- LISTADO -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/rvMedicos"
         android:layout_width="match_parent"
