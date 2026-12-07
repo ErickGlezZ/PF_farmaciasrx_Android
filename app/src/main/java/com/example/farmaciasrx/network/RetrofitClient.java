@@ -5,12 +5,14 @@ import android.content.Context;
 import com.example.farmaciasrx.data.SessionManager;
 
 import okhttp3.OkHttpClient;
+import okhttp3.logging.HttpLoggingInterceptor;
 import retrofit2.Retrofit;
 import retrofit2.converter.gson.GsonConverterFactory;
 
 public class RetrofitClient {
 
-    private static final String BASE_URL = "http://farmaciasr-x.atwebpages.com/api/";
+    private static final String BASE_URL =
+            "http://farmaciasr-x.atwebpages.com/PF_Farmacia_WEB/api/";
 
     private static Retrofit retrofitPublico;
     private static Retrofit retrofitAutenticado;
@@ -23,8 +25,16 @@ public class RetrofitClient {
     public static Retrofit getClient() {
 
         if (retrofitPublico == null) {
+            HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
+            loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
+
+            OkHttpClient httpClient = new OkHttpClient.Builder()
+                    .addInterceptor(loggingInterceptor)
+                    .build();
+
             retrofitPublico = new Retrofit.Builder()
                     .baseUrl(BASE_URL)
+                    .client(httpClient)
                     .addConverterFactory(GsonConverterFactory.create())
                     .build();
         }
@@ -32,8 +42,7 @@ public class RetrofitClient {
         return retrofitPublico;
     }
 
-    // Cliente autenticado: utilizado para Médicos,
-    // Pacientes y Recetas.
+    // Cliente autenticado: utilizado para servicios que requieren JWT.
     public static Retrofit getAuthenticatedClient(Context context) {
 
         if (retrofitAutenticado == null) {
@@ -41,8 +50,12 @@ public class RetrofitClient {
             SessionManager sessionManager =
                     new SessionManager(context);
 
+            HttpLoggingInterceptor loggingInterceptor = new HttpLoggingInterceptor();
+            loggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
+
             OkHttpClient httpClient = new OkHttpClient.Builder()
                     .addInterceptor(new AuthInterceptor(sessionManager))
+                    .addInterceptor(loggingInterceptor)
                     .build();
 
             retrofitAutenticado = new Retrofit.Builder()

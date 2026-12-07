@@ -1,4 +1,113 @@
 package com.example.farmaciasrx;
 
-public class MainActivity {
+import android.content.Intent;
+import android.os.Bundle;
+import android.widget.Button;
+import android.widget.Toast;
+
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.farmaciasrx.data.SessionManager;
+import com.example.farmaciasrx.ui.auth.LoginActivity;
+
+public class MainActivity extends AppCompatActivity {
+
+    private Button btnMedicos;
+    private Button btnPacientes;
+    private Button btnRecetas;
+    private Button btnCerrarSesion;
+
+    private SessionManager sessionManager;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+
+        sessionManager = new SessionManager(
+                getApplicationContext()
+        );
+
+        // Comprobar que exista una sesión activa.
+        if (!sessionManager.isSessionActive()) {
+            regresarLogin();
+            return;
+        }
+
+        setContentView(R.layout.activity_main);
+
+        inicializarVistas();
+        configurarEventos();
+    }
+
+    private void inicializarVistas() {
+
+        btnMedicos = findViewById(R.id.btnMedicos);
+        btnPacientes = findViewById(R.id.btnPacientes);
+        btnRecetas = findViewById(R.id.btnRecetas);
+        btnCerrarSesion = findViewById(R.id.btnCerrarSesion);
+    }
+
+    private void configurarEventos() {
+
+        btnMedicos.setOnClickListener(v -> {
+
+            Toast.makeText(
+                    this,
+                    "Módulo de Médicos próximamente.",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+        });
+
+        btnPacientes.setOnClickListener(v -> {
+
+            Toast.makeText(
+                    this,
+                    "Módulo de Pacientes próximamente.",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+        });
+
+        btnRecetas.setOnClickListener(v -> {
+
+            Toast.makeText(
+                    this,
+                    "Módulo de Recetas próximamente.",
+                    Toast.LENGTH_SHORT
+            ).show();
+
+        });
+
+        btnCerrarSesion.setOnClickListener(v -> cerrarSesion());
+    }
+
+    private void cerrarSesion() {
+
+        sessionManager.clearSession();
+
+        Toast.makeText(
+                this,
+                "Sesión cerrada correctamente.",
+                Toast.LENGTH_SHORT
+        ).show();
+
+        regresarLogin();
+    }
+
+    private void regresarLogin() {
+
+        Intent intent = new Intent(
+                MainActivity.this,
+                com.example.farmaciasrx.ui.auth.LoginActivity.class
+        );
+
+        intent.setFlags(
+                Intent.FLAG_ACTIVITY_NEW_TASK |
+                        Intent.FLAG_ACTIVITY_CLEAR_TASK
+        );
+
+        startActivity(intent);
+        finish();
+    }
 }
