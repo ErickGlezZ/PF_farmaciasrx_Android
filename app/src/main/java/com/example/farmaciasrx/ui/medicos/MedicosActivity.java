@@ -71,11 +71,15 @@ public class MedicosActivity extends AppCompatActivity {
 
                     @Override
                     public void onVer(Medico medico) {
-                        Toast.makeText(
+
+                        Intent intent = new Intent(
                                 MedicosActivity.this,
-                                "Médico: " + medico.getNombre(),
-                                Toast.LENGTH_SHORT
-                        ).show();
+                                VerMedicoActivity.class
+                        );
+
+                        intent.putExtra("idMedico", medico.getIdMedico());
+
+                        startActivity(intent);
                     }
 
                     @Override
@@ -93,7 +97,7 @@ public class MedicosActivity extends AppCompatActivity {
                         intent.putExtra("segundoApe", medico.getSegundoApe());
                         intent.putExtra("especialidad", medico.getEspecialidad());
                         intent.putExtra("aniosExperiencia", medico.getAniosExperiencia());
-                        intent.putExtra("version", medico.getVersion());
+                        //intent.putExtra("version", medico.getVersion());
 
                         startActivity(intent);
                     }
