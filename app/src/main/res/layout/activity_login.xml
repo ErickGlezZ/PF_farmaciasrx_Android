@@ -15,7 +15,7 @@
         <!-- Encabezado de Farmacias R-X -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="190dp"
+            android:layout_height="350dp"
             android:orientation="vertical"
             android:gravity="center"
             android:background="#18364A"

@@ -66,6 +66,18 @@
             android:name=".ui.pacientes.VerPacienteActivity"
             android:exported="false" />
 
+        <activity
+            android:name=".ui.recetas.RecetasActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.recetas.FormularioRecetaActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ui.recetas.VerRecetaActivity"
+            android:exported="false" />
+
     </application>
 
 </manifest>

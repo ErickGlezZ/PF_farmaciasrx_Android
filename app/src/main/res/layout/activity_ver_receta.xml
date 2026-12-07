@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F2F6F4">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Detalle de receta"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#18364A"
+            android:layout_marginBottom="20dp" />
+
+        <TextView
+            android:id="@+id/txtDetalleIdReceta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ID"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:textColor="#18364A"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ID del médico"
+            android:textStyle="bold"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtDetalleMedico"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ID del paciente"
+            android:textStyle="bold"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtDetallePaciente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Medicamento"
+            android:textStyle="bold"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtDetalleMedicamento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Fecha"
+            android:textStyle="bold"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtDetalleFecha"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Cantidad"
+            android:textStyle="bold"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtDetalleCantidad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Unidad"
+            android:textStyle="bold"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtDetalleUnidad"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Indicaciones"
+            android:textStyle="bold"
+            android:textColor="#72828B" />
+
+        <TextView
+            android:id="@+id/txtDetalleIndicaciones"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#243B49"
+            android:layout_marginBottom="24dp" />
+
+    </LinearLayout>
+
+</ScrollView>

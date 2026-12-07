@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="12dp"
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="2dp"
+    app:strokeColor="#E2EAE6"
+    app:strokeWidth="1dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/txtIdReceta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Receta #1"
+            android:textColor="#18364A"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtMedicamento"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Medicamento"
+            android:textColor="#299B79"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/txtFechaReceta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Fecha"
+            android:textColor="#72828B"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/txtPacienteReceta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Paciente"
+            android:textColor="#243B49"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/txtMedicoReceta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Médico"
+            android:textColor="#243B49"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/txtCantidadReceta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Cantidad"
+            android:textColor="#72828B"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="57dp"
+            android:layout_marginTop="14dp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnVerReceta"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:backgroundTint="#E8F0F3"
+                android:text="Ver"
+                android:textAllCaps="false"
+                android:textColor="#18364A" />
+
+            <Button
+                android:id="@+id/btnEditarReceta"
+                android:layout_width="wrap_content"
+                android:layout_height="57dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="#299B79"
+                android:text="Editar"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnEliminarReceta"
+                android:layout_width="wrap_content"
+                android:layout_height="57dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="#B54747"
+                android:text="Eliminar"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+        </LinearLayout>
+
+    </LinearLayout>
+
+</com.google.android.material.card.MaterialCardView>

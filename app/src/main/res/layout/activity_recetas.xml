@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp"
+    android:background="#F2F6F4">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:text="Gestión de recetas"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:textColor="#18364A"
+        android:layout_marginBottom="12dp" />
+
+    <TextView
+        android:id="@+id/txtTotalRecetas"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Total de recetas: 0"
+        android:textColor="#72828B"
+        android:textSize="14sp"
+        android:layout_marginBottom="12dp" />
+
+    <EditText
+        android:id="@+id/txtBuscarReceta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Buscar por cualquier campo..."
+        android:singleLine="true"
+        android:inputType="text"
+        android:padding="12dp"
+        android:backgroundTint="#299B79"
+        android:layout_marginBottom="12dp" />
+
+    <Button
+        android:id="@+id/btnNuevaReceta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Nueva receta"
+        android:textAllCaps="false"
+        android:backgroundTint="#299B79"
+        android:layout_marginBottom="12dp" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvRecetas"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="12dp" />
+
+</LinearLayout>

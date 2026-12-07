@@ -1,89 +1,96 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    android:background="#FFFFFF"
-    android:elevation="2dp"
-    android:orientation="vertical"
-    android:padding="16dp">
-
-    <TextView
-        android:id="@+id/txtNombrePaciente"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="Nombre del paciente"
-        android:textColor="#18364A"
-        android:textSize="18sp"
-        android:textStyle="bold" />
-
-    <TextView
-        android:id="@+id/txtSsnPaciente"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:text="SSN:"
-        android:textColor="#72828B"
-        android:textSize="13sp" />
-
-    <TextView
-        android:id="@+id/txtEdadPaciente"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Edad:"
-        android:textColor="#243B49"
-        android:textSize="14sp" />
-
-    <TextView
-        android:id="@+id/txtDireccionPaciente"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Dirección"
-        android:textColor="#243B49"
-        android:textSize="14sp" />
+    app:cardBackgroundColor="#FFFFFF"
+    app:cardCornerRadius="14dp"
+    app:cardElevation="2dp"
+    app:strokeColor="#E2EAE6"
+    app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="14dp"
-        android:orientation="horizontal">
+        android:orientation="vertical"
+        android:padding="16dp">
 
-        <Button
-            android:id="@+id/btnVerPaciente"
-            android:layout_width="0dp"
-            android:layout_height="42dp"
-            android:layout_weight="1"
-            android:layout_marginEnd="4dp"
-            android:backgroundTint="#18364A"
-            android:text="Ver"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp" />
+        <TextView
+            android:id="@+id/txtNombrePaciente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nombre del paciente"
+            android:textColor="#18364A"
+            android:textSize="17sp"
+            android:textStyle="bold" />
 
-        <Button
-            android:id="@+id/btnEditarPaciente"
-            android:layout_width="0dp"
-            android:layout_height="42dp"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:backgroundTint="#299B79"
-            android:text="Editar"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp" />
+        <TextView
+            android:id="@+id/txtSsnPaciente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="SSN: 000-000-000"
+            android:textColor="#72828B"
+            android:textSize="13sp" />
 
-        <Button
-            android:id="@+id/btnEliminarPaciente"
-            android:layout_width="0dp"
-            android:layout_height="42dp"
-            android:layout_weight="1"
-            android:layout_marginStart="4dp"
-            android:backgroundTint="#B84040"
-            android:text="Eliminar"
-            android:textColor="#FFFFFF"
-            android:textSize="12sp" />
+        <TextView
+            android:id="@+id/txtEdadPaciente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Edad: 0 años"
+            android:textColor="#72828B"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/txtDireccionPaciente"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="Dirección"
+            android:textColor="#243B49"
+            android:textSize="13sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="57dp"
+            android:layout_marginTop="14dp"
+            android:gravity="end"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnVerPaciente"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:backgroundTint="#E8F0F3"
+                android:text="Ver"
+                android:textAllCaps="false"
+                android:textColor="#18364A" />
+
+            <Button
+                android:id="@+id/btnEditarPaciente"
+                android:layout_width="wrap_content"
+                android:layout_height="57dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="#299B79"
+                android:text="Editar"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnEliminarPaciente"
+                android:layout_width="wrap_content"
+                android:layout_height="57dp"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="#B54747"
+                android:text="Eliminar"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF" />
+
+        </LinearLayout>
 
     </LinearLayout>
 
-</LinearLayout>
+</com.google.android.material.card.MaterialCardView>

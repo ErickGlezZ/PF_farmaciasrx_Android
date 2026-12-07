@@ -10,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.farmaciasrx.data.SessionManager;
 import com.example.farmaciasrx.ui.medicos.MedicosActivity;
 import com.example.farmaciasrx.ui.pacientes.PacientesActivity;
+import com.example.farmaciasrx.ui.recetas.RecetasActivity;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -70,12 +71,12 @@ public class MainActivity extends AppCompatActivity {
         });
 
         btnRecetas.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    RecetasActivity.class
+            );
 
-            Toast.makeText(
-                    this,
-                    "Módulo de Recetas próximamente.",
-                    Toast.LENGTH_SHORT
-            ).show();
+            startActivity(intent);
         });
 
         btnCerrarSesion.setOnClickListener(v -> cerrarSesion());

@@ -65,6 +65,8 @@ public class VerPacienteActivity extends AppCompatActivity {
         txtNumero = findViewById(R.id.txtVerNumero);
         txtColonia = findViewById(R.id.txtVerColonia);
         txtCodigoPostal = findViewById(R.id.txtVerCodigoPostal);
+
+
     }
 
     private void consultarPaciente(int id) {

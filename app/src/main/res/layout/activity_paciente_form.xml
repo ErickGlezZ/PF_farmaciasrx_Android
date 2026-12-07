@@ -13,7 +13,7 @@
 
         <TextView
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="100dp"
             android:text="Información del paciente"
             android:textColor="#18364A"
             android:textSize="24sp"
