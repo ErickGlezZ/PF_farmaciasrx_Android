@@ -11,6 +11,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AlertDialog;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -18,6 +19,7 @@ import com.example.farmaciasrx.R;
 import com.example.farmaciasrx.model.Medico;
 import com.example.farmaciasrx.model.MedicoListResponse;
 import com.example.farmaciasrx.repository.MedicoRepository;
+import com.example.farmaciasrx.model.ApiResponse;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -98,11 +100,7 @@ public class MedicosActivity extends AppCompatActivity {
 
                     @Override
                     public void onEliminar(Medico medico) {
-                        Toast.makeText(
-                                MedicosActivity.this,
-                                "Eliminar médico: " + medico.getNombre(),
-                                Toast.LENGTH_SHORT
-                        ).show();
+                        confirmarEliminacion(medico);
                     }
                 }
         );
@@ -209,6 +207,116 @@ public class MedicosActivity extends AppCompatActivity {
 
             startActivity(intent);
         });
+    }
+
+    private void eliminarMedico(Medico medico) {
+
+        medicoRepository.eliminarMedico(
+                medico.getIdMedico(),
+                medico.getVersion(),
+                new Callback<ApiResponse>() {
+
+                    @Override
+                    public void onResponse(
+                            Call<ApiResponse> call,
+                            Response<ApiResponse> response) {
+
+                        if (response.isSuccessful()
+                                && response.body() != null) {
+
+                            ApiResponse resultado = response.body();
+
+                            if (resultado.isOk()) {
+
+                                Toast.makeText(
+                                        MedicosActivity.this,
+                                        resultado.getMensaje(),
+                                        Toast.LENGTH_LONG
+                                ).show();
+
+                                cargarMedicos();
+
+                            } else {
+
+                                Toast.makeText(
+                                        MedicosActivity.this,
+                                        resultado.getMensaje(),
+                                        Toast.LENGTH_LONG
+                                ).show();
+                            }
+
+                        } else {
+
+                            String mensaje;
+
+                            switch (response.code()) {
+                                case 401:
+                                    mensaje = "Tu sesión ha expirado. Inicia sesión nuevamente.";
+                                    break;
+
+                                case 403:
+                                    mensaje = "No tienes permisos para eliminar médicos. Esta acción es exclusiva del Administrador.";
+                                    break;
+
+                                case 404:
+                                    mensaje = "El médico ya no existe o fue eliminado.";
+                                    break;
+
+                                case 409:
+                                    mensaje = "El registro fue modificado o no puede eliminarse. Actualiza la lista.";
+                                    break;
+
+                                default:
+                                    mensaje = "No se pudo eliminar el médico. Código: "
+                                            + response.code();
+                                    break;
+                            }
+
+                            Toast.makeText(
+                                    MedicosActivity.this,
+                                    mensaje,
+                                    Toast.LENGTH_LONG
+                            ).show();
+
+                            cargarMedicos();
+                        }
+                    }
+
+                    @Override
+                    public void onFailure(
+                            Call<ApiResponse> call,
+                            Throwable t) {
+
+                        Toast.makeText(
+                                MedicosActivity.this,
+                                "Error de conexión al intentar eliminar el médico.",
+                                Toast.LENGTH_LONG
+                        ).show();
+                    }
+                }
+        );
+    }
+
+    private void confirmarEliminacion(Medico medico) {
+
+        String nombreCompleto = medico.getNombre() + " "
+                + medico.getPrimerAp() + " "
+                + medico.getSegundoApe();
+
+        new AlertDialog.Builder(this)
+                .setTitle("Eliminar médico")
+                .setMessage(
+                        "¿Estás seguro de que deseas eliminar al médico "
+                                + nombreCompleto.trim()
+                                + "?\n\nEsta acción no se puede deshacer."
+                )
+                .setNegativeButton("Cancelar", (dialog, which) -> {
+                    dialog.dismiss();
+                })
+                .setPositiveButton("Eliminar", (dialog, which) -> {
+                    eliminarMedico(medico);
+                })
+                .show();
     }
 
     private void cargarMedicos() {
